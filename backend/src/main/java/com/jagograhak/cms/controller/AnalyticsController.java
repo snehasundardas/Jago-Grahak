@@ -4,7 +4,6 @@ import com.jagograhak.cms.repository.ComplaintRepository;
 import java.util.Map;
 import java.util.stream.Collectors;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,7 +19,6 @@ public class AnalyticsController {
     }
 
     @GetMapping("/counts")
-    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Map<String, Object>> getCounts() {
         Map<String, Long> byStatus = complaintRepository.findAll().stream()
                 .collect(Collectors.groupingBy(c -> c.getStatus() == null ? "UNKNOWN" : c.getStatus().name(), Collectors.counting()));

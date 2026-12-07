@@ -4,7 +4,7 @@ import { AuthApi } from "../api";
 import { useTheme } from "../contexts/ThemeContext";
 
 export default function Register({ onSuccess }) {
-  const [form, setForm] = useState({ username: "", password: "", email: "", role: "CUSTOMER" });
+  const [form, setForm] = useState({ username: "", password: "", email: "" });
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const { isDark } = useTheme();
@@ -29,8 +29,8 @@ export default function Register({ onSuccess }) {
           <div className="w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-4 animate-float">
             <span className="text-4xl">📝</span>
           </div>
-          <h2 className={`text-3xl font-black ${isDark ? 'text-white' : 'text-gray-800'}`}>Create Account</h2>
-          <p className={`mt-2 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Sign up and get started</p>
+          <h2 className={`text-3xl font-black ${isDark ? 'text-white' : 'text-gray-800'}`}>Create Customer Account</h2>
+          <p className={`mt-2 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Sign up and start filing complaints</p>
         </div>
 
         {error && (
@@ -72,25 +72,6 @@ export default function Register({ onSuccess }) {
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               required
             />
-          </div>
-          <div>
-            <label className={`block text-sm font-semibold mb-2 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-              Role
-            </label>
-            <select
-              className={`w-full px-5 py-4 rounded-xl border-2 focus:outline-none focus:ring-4 transition-all ${
-                isDark 
-                  ? 'bg-gray-700 border-gray-600 text-white focus:border-indigo-500 focus:ring-indigo-500/20' 
-                  : 'bg-gray-50 border-gray-200 text-gray-800 focus:border-indigo-500 focus:ring-indigo-100'
-              }`}
-              value={form.role}
-              onChange={(e) => setForm({ ...form, role: e.target.value })}
-              required
-            >
-              <option value="CUSTOMER">Customer</option>
-              <option value="EMPLOYEE">Employee</option>
-              <option value="ADMIN">Admin</option>
-            </select>
           </div>
           <div>
             <label className={`block text-sm font-semibold mb-2 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>

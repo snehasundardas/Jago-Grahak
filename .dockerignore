@@ -4,6 +4,10 @@
 **/.vite
 frontend/dist
 
+# Local dev env (Dockerfile sets VITE_API_BASE_URL=/api for the prod build)
+frontend/.env
+frontend/.env.*
+
 # Version control / tooling
 .git
 .gitignore

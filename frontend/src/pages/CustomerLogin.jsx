@@ -93,6 +93,16 @@ export default function CustomerLogin({ onSuccess }) {
           </button>
         </form>
 
+        <div className={`mt-6 text-center text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
+          New customer?{" "}
+          <Link
+            to="/register"
+            className={`font-semibold ${isDark ? 'text-orange-400 hover:text-orange-300' : 'text-orange-600 hover:text-orange-700'}`}
+          >
+            Create an account
+          </Link>
+        </div>
+
         <div className={`mt-8 text-center text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
           Demo credentials: <span className="font-semibold">customer / customer123</span>
         </div>

@@ -46,4 +46,8 @@ export const AnalyticsApi = {
   counts: () => api.get("/analytics/counts"),
 };
 
+export const ChatApi = {
+  chat: (message) => api.post("/chat", { message }),
+};
+
 export default api;

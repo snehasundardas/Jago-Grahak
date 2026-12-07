@@ -1,45 +1,33 @@
 import { useState } from "react";
 import { useTheme } from "../contexts/ThemeContext";
-
-const responses = {
-  "admin login": "Use username 'admin' and password 'admin123' to login as admin!",
-  "employee login": "Use username 'employee' and password 'employee123' to login as employee!",
-  "customer login": "Use username 'customer' and password 'customer123' to login as customer!",
-  "help": "I can help you with login credentials! Ask for admin, employee, or customer login details!",
-  "hi": "Hello! How can I help you today with Jago Grahak?",
-  "hello": "Hi there! Need help with login? Just ask!",
-};
+import { ChatApi } from "../api";
 
 export default function Chatbot() {
   const [messages, setMessages] = useState([
-    { from: "bot", text: "Hi! I'm your Jago Grahak assistant. Ask for login help!" }
+    { from: "bot", text: "Hi! I'm your Jago Grahak assistant. Ask me anything about complaints or login!" }
   ]);
   const [input, setInput] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const { isDark } = useTheme();
 
-  const sendMessage = (e) => {
+  const sendMessage = async (e) => {
     e.preventDefault();
-    if (!input.trim()) return;
-    
-    const userMsg = { from: "user", text: input };
-    setMessages(prev => [...prev, userMsg]);
-    
-    const lowerInput = input.toLowerCase();
-    let botReply = "Sorry, I didn't understand that. Try asking for 'admin login', 'employee login', or 'customer login'!";
-    
-    for (const key in responses) {
-      if (lowerInput.includes(key)) {
-        botReply = responses[key];
-        break;
-      }
-    }
-    
-    setTimeout(() => {
-      setMessages(prev => [...prev, { from: "bot", text: botReply }]);
-    }, 500);
-    
+    const text = input.trim();
+    if (!text || isLoading) return;
+
+    setMessages(prev => [...prev, { from: "user", text }]);
     setInput("");
+    setIsLoading(true);
+
+    try {
+      const res = await ChatApi.chat(text);
+      setMessages(prev => [...prev, { from: "bot", text: res.data.reply }]);
+    } catch {
+      setMessages(prev => [...prev, { from: "bot", text: "Sorry, something went wrong. Please try again." }]);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -86,6 +74,11 @@ export default function Chatbot() {
                 {msg.text}
               </div>
             ))}
+            {isLoading && (
+              <div className={`p-3 rounded-2xl max-w-[80%] text-sm self-start rounded-tl-none ${isDark ? 'bg-gray-700 text-gray-200' : 'bg-gray-100 text-gray-800'}`}>
+                Typing…
+              </div>
+            )}
           </div>
           <form onSubmit={sendMessage} className={`p-4 border-t ${isDark ? 'border-gray-700' : 'border-gray-100'} flex gap-2`}>
             <input
@@ -97,12 +90,14 @@ export default function Chatbot() {
               placeholder="Type your message..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              disabled={isLoading}
             />
             <button 
               type="submit" 
-              className={`px-5 py-3 rounded-xl font-semibold transition-all hover:scale-105 ${isDark ? 'bg-gradient-to-r from-purple-600 to-indigo-600' : 'bg-gradient-to-r from-purple-600 to-indigo-600'} text-white`}
+              disabled={isLoading}
+              className={`px-5 py-3 rounded-xl font-semibold transition-all hover:scale-105 disabled:opacity-60 disabled:hover:scale-100 ${isDark ? 'bg-gradient-to-r from-purple-600 to-indigo-600' : 'bg-gradient-to-r from-purple-600 to-indigo-600'} text-white`}
             >
-              Send
+              {isLoading ? "…" : "Send"}
             </button>
           </form>
         </div>

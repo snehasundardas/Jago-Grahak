@@ -54,22 +54,14 @@ public class AuthServiceImpl implements AuthService {
         user.setEmail(request.getEmail());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
 
-        // Determine the role, default to CUSTOMER
-        Role userRole;
-        try {
-            userRole = request.getRole() != null
-                    ? Role.valueOf(request.getRole().toUpperCase())
-                    : Role.CUSTOMER;
-        } catch (IllegalArgumentException e) {
-            userRole = Role.CUSTOMER;
-        }
-
-        user.setRoles(Set.of(userRole));
+        // Public self-registration always creates a CUSTOMER.
+        // Privileged accounts (ADMIN/EMPLOYEE) are created by an admin via /api/users.
+        user.setRoles(Set.of(Role.CUSTOMER));
         userRepository.save(user);
 
-        String token = tokenProvider.generateToken(user.getUsername(), Set.of(userRole.name()));
-        String refresh = tokenProvider.generateRefreshToken(user.getUsername(), Set.of(userRole.name()));
-        return new JwtResponse(token, refresh, userRole.name());
+        String token = tokenProvider.generateToken(user.getUsername(), Set.of(Role.CUSTOMER.name()));
+        String refresh = tokenProvider.generateRefreshToken(user.getUsername(), Set.of(Role.CUSTOMER.name()));
+        return new JwtResponse(token, refresh, Role.CUSTOMER.name());
     }
 
     @Override

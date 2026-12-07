@@ -21,6 +21,12 @@ export default function Dashboard() {
   const [complaint, setComplaint] = useState(null);
   const [analytics, setAnalytics] = useState(null);
   const { isDark } = useTheme();
+  const role = localStorage.getItem("role");
+  const roleDashboard =
+    role === "ADMIN" ? "/admin-dashboard"
+    : role === "EMPLOYEE" ? "/employee-dashboard"
+    : role === "CUSTOMER" ? "/customer-dashboard"
+    : "/dashboard";
 
   const fetchComplaint = async () => {
     if (!idLookup) return;
@@ -93,7 +99,7 @@ export default function Dashboard() {
         <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 opacity-90"></div>
         <div className="relative p-12 text-center text-white">
           <h1 className="text-5xl font-black mb-4 animate-fadeInUp">
-            Welcome to Jago Grahak!
+            {role ? `Welcome back, ${role.charAt(0) + role.slice(1).toLowerCase()}!` : "Welcome to Jago Grahak!"}
           </h1>
           <p className="text-xl opacity-90 mb-8 animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
             Your Trusted Consumer Complaint Resolution Platform
@@ -105,12 +111,29 @@ export default function Dashboard() {
             >
               📝 File a Complaint
             </Link>
-            <Link 
-              to="/dashboard"
-              className="px-8 py-4 bg-indigo-800 text-white font-bold rounded-xl hover:scale-105 transition-all shadow-lg border border-white/30"
-            >
-              📊 View Dashboard
-            </Link>
+            {role ? (
+              <Link 
+                to={roleDashboard}
+                className="px-8 py-4 bg-indigo-800 text-white font-bold rounded-xl hover:scale-105 transition-all shadow-lg border border-white/30"
+              >
+                📊 My Dashboard
+              </Link>
+            ) : (
+              <>
+                <Link 
+                  to="/dashboard"
+                  className="px-8 py-4 bg-indigo-800 text-white font-bold rounded-xl hover:scale-105 transition-all shadow-lg border border-white/30"
+                >
+                  📊 View Dashboard
+                </Link>
+                <Link 
+                  to="/register"
+                  className="px-8 py-4 bg-emerald-500 text-white font-bold rounded-xl hover:scale-105 transition-all shadow-lg"
+                >
+                  🧑 New Customer? Sign Up
+                </Link>
+              </>
+            )}
           </div>
         </div>
         <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
@@ -136,7 +159,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className={`rounded-2xl overflow-hidden shadow-xl hover:scale-105 transition-all duration-300 ${isDark ? 'bg-gray-800' : 'bg-white'}`}>
           <img
-            src="https://coresg-normal.trae.ai/api/ide/v1/text-to-image?prompt=consumer%20rights%20protection%20modern%20illustration%20flat%20design&image_size=square"
+            src="/images/consumer-rights.jpg"
             alt="Consumer Rights"
             className="w-full h-48 object-cover"
           />
@@ -147,7 +170,7 @@ export default function Dashboard() {
         </div>
         <div className={`rounded-2xl overflow-hidden shadow-xl hover:scale-105 transition-all duration-300 ${isDark ? 'bg-gray-800' : 'bg-white'}`}>
           <img
-            src="https://coresg-normal.trae.ai/api/ide/v1/text-to-image?prompt=customer%20support%20team%20helping%20people%20friendly%20illustration&image_size=square"
+            src="/images/support-team.jpg"
             alt="Support Team"
             className="w-full h-48 object-cover"
           />
@@ -158,7 +181,7 @@ export default function Dashboard() {
         </div>
         <div className={`rounded-2xl overflow-hidden shadow-xl hover:scale-105 transition-all duration-300 ${isDark ? 'bg-gray-800' : 'bg-white'}`}>
           <img
-            src="https://coresg-normal.trae.ai/api/ide/v1/text-to-image?prompt=complaint%20resolution%20success%20checkmark%20happy%20customer%20illustration&image_size=square"
+            src="/images/quick-resolution.jpg"
             alt="Resolution Process"
             className="w-full h-48 object-cover"
           />
