@@ -30,8 +30,9 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/api/complaints/register", "/api/complaints/{id}").hasAnyAuthority("USER", "ADMIN")
-                        .anyRequest().authenticated())
+                        .requestMatchers("/actuator/health").permitAll()
+                        .requestMatchers("/api/**", "/actuator/**").authenticated()
+                        .anyRequest().permitAll())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
@@ -46,4 +47,5 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 }
+
 

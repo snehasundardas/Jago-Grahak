@@ -87,7 +87,7 @@ export default function Search() {
             <p className="font-semibold">
               #{c.id} - {c.customerName}
             </p>
-            <p className="text-sm text-gray-500">{c.issueType}</p>
+            <p className="text-sm text-gray-500">{c.category}</p>
             <p className="text-sm">Priority: {c.priority}</p>
             <p className="text-sm">Status: {c.status}</p>
           </div>
@@ -96,4 +96,5 @@ export default function Search() {
     </div>
   );
 }
+
 

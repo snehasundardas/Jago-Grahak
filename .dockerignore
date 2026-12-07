@@ -1,0 +1,21 @@
+# Build artifacts / dependencies (rebuilt inside the image)
+**/target
+**/node_modules
+**/.vite
+frontend/dist
+
+# Version control / tooling
+.git
+.gitignore
+.gitattributes
+
+# Prebuilt local artifacts and docs
+release
+*.md
+
+# IDE / OS
+.idea
+.vscode
+*.iml
+.DS_Store
+Thumbs.db

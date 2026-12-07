@@ -10,5 +10,10 @@ public interface AuthService {
     JwtResponse login(LoginRequest request);
 
     JwtResponse refresh(String refreshToken);
+    
+    void forgotPassword(String identifier);
+    
+    void resetPassword(String token, String newPassword);
 }
+
 

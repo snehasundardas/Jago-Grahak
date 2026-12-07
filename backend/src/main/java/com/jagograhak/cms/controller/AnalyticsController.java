@@ -23,12 +23,11 @@ public class AnalyticsController {
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Map<String, Object>> getCounts() {
         Map<String, Long> byStatus = complaintRepository.findAll().stream()
-                .collect(Collectors.groupingBy(c -> c.getStatus() == null ? "UNKNOWN" : c.getStatus(), Collectors.counting()));
+                .collect(Collectors.groupingBy(c -> c.getStatus() == null ? "UNKNOWN" : c.getStatus().name(), Collectors.counting()));
         Map<String, Long> byPriority = complaintRepository.findAll().stream()
-                .collect(Collectors.groupingBy(c -> c.getPriority() == null ? "UNKNOWN" : c.getPriority(), Collectors.counting()));
-        Map<String, Long> byIssue = complaintRepository.findAll().stream()
-                .collect(Collectors.groupingBy(c -> c.getIssueType() == null ? "UNKNOWN" : c.getIssueType(), Collectors.counting()));
-        return ResponseEntity.ok(Map.of("status", byStatus, "priority", byPriority, "issueType", byIssue));
+                .collect(Collectors.groupingBy(c -> c.getPriority() == null ? "UNKNOWN" : c.getPriority().name(), Collectors.counting()));
+        Map<String, Long> byCategory = complaintRepository.findAll().stream()
+                .collect(Collectors.groupingBy(c -> c.getCategory() == null ? "UNKNOWN" : c.getCategory().name(), Collectors.counting()));
+        return ResponseEntity.ok(Map.of("status", byStatus, "priority", byPriority, "category", byCategory));
     }
 }
-

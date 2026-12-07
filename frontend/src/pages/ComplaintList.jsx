@@ -21,7 +21,7 @@ export default function ComplaintList() {
         {page.content.map((c) => (
           <Link key={c.id} to={`/complaints/${c.id}`} className="border rounded p-3 hover:shadow">
             <p className="font-semibold">{c.customerName}</p>
-            <p className="text-sm text-gray-500">{c.issueType}</p>
+            <p className="text-sm text-gray-500">{c.category}</p>
             <p className="text-sm">Priority: {c.priority}</p>
             <p className="text-sm">Status: {c.status}</p>
           </Link>
@@ -45,4 +45,5 @@ export default function ComplaintList() {
     </div>
   );
 }
+
 

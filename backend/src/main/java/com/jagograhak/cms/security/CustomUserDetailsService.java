@@ -3,6 +3,7 @@ package com.jagograhak.cms.security;
 import com.jagograhak.cms.entity.AppUser;
 import com.jagograhak.cms.repository.UserRepository;
 import java.util.stream.Collectors;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -25,8 +26,11 @@ public class CustomUserDetailsService implements UserDetailsService {
         return User.builder()
                 .username(user.getUsername())
                 .password(user.getPassword())
-                .authorities(user.getRoles().stream().map(Enum::name).collect(Collectors.toSet()))
+                .authorities(user.getRoles().stream()
+                        .map(role -> new SimpleGrantedAuthority(role.name()))
+                        .collect(Collectors.toList()))
                 .build();
     }
 }
+
 

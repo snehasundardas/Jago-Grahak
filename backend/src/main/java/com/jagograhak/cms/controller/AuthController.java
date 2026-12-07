@@ -1,8 +1,10 @@
 package com.jagograhak.cms.controller;
 
+import com.jagograhak.cms.dto.ForgotPasswordRequest;
 import com.jagograhak.cms.dto.JwtResponse;
 import com.jagograhak.cms.dto.LoginRequest;
 import com.jagograhak.cms.dto.RegisterRequest;
+import com.jagograhak.cms.dto.ResetPasswordRequest;
 import com.jagograhak.cms.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -35,5 +37,18 @@ public class AuthController {
     public ResponseEntity<JwtResponse> refresh(@RequestBody JwtResponse refresh) {
         return ResponseEntity.ok(authService.refresh(refresh.getRefreshToken()));
     }
+    
+    @PostMapping("/forgot-password")
+    public ResponseEntity<String> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        authService.forgotPassword(request.getIdentifier());
+        return ResponseEntity.ok("Password reset email sent if account exists");
+    }
+    
+    @PostMapping("/reset-password")
+    public ResponseEntity<String> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        authService.resetPassword(request.getToken(), request.getNewPassword());
+        return ResponseEntity.ok("Password reset successfully");
+    }
 }
+
 

@@ -1,16 +1,25 @@
 package com.jagograhak.cms.dto;
 
+import com.jagograhak.cms.entity.ComplaintCategory;
+import com.jagograhak.cms.entity.ComplaintPriority;
+import com.jagograhak.cms.entity.ComplaintStatus;
+
 import java.time.LocalDateTime;
 
 public class ComplaintResponseDto {
     private Long id;
+    private Long customerId;
     private String customerName;
     private String email;
     private String phone;
-    private String issueType;
+    private ComplaintCategory category;
     private String description;
-    private String priority;
-    private String status;
+    private ComplaintPriority priority;
+    private ComplaintStatus status;
+    private Long assignedEmployeeId;
+    private String assignedEmployeeName;
+    private String resolutionNotes;
+    private String customerReview;
     private LocalDateTime createdDate;
     private LocalDateTime updatedDate;
 
@@ -20,6 +29,14 @@ public class ComplaintResponseDto {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Long getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(Long customerId) {
+        this.customerId = customerId;
     }
 
     public String getCustomerName() {
@@ -46,12 +63,12 @@ public class ComplaintResponseDto {
         this.phone = phone;
     }
 
-    public String getIssueType() {
-        return issueType;
+    public ComplaintCategory getCategory() {
+        return category;
     }
 
-    public void setIssueType(String issueType) {
-        this.issueType = issueType;
+    public void setCategory(ComplaintCategory category) {
+        this.category = category;
     }
 
     public String getDescription() {
@@ -62,20 +79,52 @@ public class ComplaintResponseDto {
         this.description = description;
     }
 
-    public String getPriority() {
+    public ComplaintPriority getPriority() {
         return priority;
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(ComplaintPriority priority) {
         this.priority = priority;
     }
 
-    public String getStatus() {
+    public ComplaintStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(ComplaintStatus status) {
         this.status = status;
+    }
+
+    public Long getAssignedEmployeeId() {
+        return assignedEmployeeId;
+    }
+
+    public void setAssignedEmployeeId(Long assignedEmployeeId) {
+        this.assignedEmployeeId = assignedEmployeeId;
+    }
+
+    public String getAssignedEmployeeName() {
+        return assignedEmployeeName;
+    }
+
+    public void setAssignedEmployeeName(String assignedEmployeeName) {
+        this.assignedEmployeeName = assignedEmployeeName;
+    }
+
+    public String getResolutionNotes() {
+        return resolutionNotes;
+    }
+
+    public void setResolutionNotes(String resolutionNotes) {
+        this.resolutionNotes = resolutionNotes;
+    }
+
+    public String getCustomerReview() {
+        return customerReview;
+    }
+
+    public void setCustomerReview(String customerReview) {
+        this.customerReview = customerReview;
     }
 
     public LocalDateTime getCreatedDate() {
@@ -94,4 +143,3 @@ public class ComplaintResponseDto {
         this.updatedDate = updatedDate;
     }
 }
-

@@ -16,7 +16,7 @@ export default function Login({ onSuccess }) {
       onSuccess?.(data.role);
       navigate("/dashboard");
     } catch (err) {
-      setError("Login failed");
+      setError(err.response?.data?.message || err.response?.data || "Login failed");
     }
   };
 
@@ -47,4 +47,5 @@ export default function Login({ onSuccess }) {
     </div>
   );
 }
+
 

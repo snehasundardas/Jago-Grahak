@@ -37,7 +37,7 @@ export default function ComplaintDetail() {
           <p className="text-sm">Status: {complaint.status}</p>
         </div>
       </div>
-      <p>{complaint.issueType}</p>
+      <p>{complaint.category}</p>
       <p className="text-gray-700">{complaint.description}</p>
 
       <div className="border rounded p-3 bg-gray-50">
@@ -52,4 +52,5 @@ export default function ComplaintDetail() {
     </div>
   );
 }
+
 

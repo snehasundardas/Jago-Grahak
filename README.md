@@ -57,3 +57,4 @@ Full-stack sample covering Spring Boot 3 + MySQL backend with JWT security and R
 - CORS, logging, and rate limits can be added as needed.
 - Voice features require a browser with Web Speech API support.
 
+

@@ -1,7 +1,10 @@
 package com.jagograhak.cms.dto;
 
+import com.jagograhak.cms.entity.ComplaintCategory;
+import com.jagograhak.cms.entity.ComplaintPriority;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public class ComplaintRequestDto {
@@ -11,13 +14,12 @@ public class ComplaintRequestDto {
     private String email;
     @NotBlank
     private String phone;
-    @NotBlank
-    private String issueType;
+    @NotNull
+    private ComplaintCategory category;
     @NotBlank
     @Size(min = 5, max = 1000)
     private String description;
-    @NotBlank
-    private String priority;
+    private ComplaintPriority priority;
 
     public String getCustomerName() {
         return customerName;
@@ -43,12 +45,12 @@ public class ComplaintRequestDto {
         this.phone = phone;
     }
 
-    public String getIssueType() {
-        return issueType;
+    public ComplaintCategory getCategory() {
+        return category;
     }
 
-    public void setIssueType(String issueType) {
-        this.issueType = issueType;
+    public void setCategory(ComplaintCategory category) {
+        this.category = category;
     }
 
     public String getDescription() {
@@ -59,12 +61,11 @@ public class ComplaintRequestDto {
         this.description = description;
     }
 
-    public String getPriority() {
+    public ComplaintPriority getPriority() {
         return priority;
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(ComplaintPriority priority) {
         this.priority = priority;
     }
 }
-

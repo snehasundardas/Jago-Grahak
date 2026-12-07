@@ -11,13 +11,38 @@ public class Complaint {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id", nullable = false)
+    private AppUser customer;
+
     private String customerName;
     private String email;
     private String phone;
-    private String issueType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ComplaintCategory category;
+
     private String description;
-    private String priority;
-    private String status;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ComplaintPriority priority;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ComplaintStatus status;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assigned_employee_id")
+    private AppUser assignedEmployee;
+
+    @Column(columnDefinition = "TEXT")
+    private String resolutionNotes;
+
+    @Column(columnDefinition = "TEXT")
+    private String customerReview;
+
     private LocalDateTime createdDate;
     private LocalDateTime updatedDate;
 
@@ -25,6 +50,12 @@ public class Complaint {
     public void onCreate() {
         createdDate = LocalDateTime.now();
         updatedDate = createdDate;
+        if (status == null) {
+            status = ComplaintStatus.OPEN;
+        }
+        if (priority == null) {
+            priority = ComplaintPriority.MEDIUM;
+        }
     }
 
     @PreUpdate
@@ -32,12 +63,22 @@ public class Complaint {
         updatedDate = LocalDateTime.now();
     }
 
+    // Getters and Setters
+
     public Long getId() {
         return id;
     }
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public AppUser getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(AppUser customer) {
+        this.customer = customer;
     }
 
     public String getCustomerName() {
@@ -64,12 +105,12 @@ public class Complaint {
         this.phone = phone;
     }
 
-    public String getIssueType() {
-        return issueType;
+    public ComplaintCategory getCategory() {
+        return category;
     }
 
-    public void setIssueType(String issueType) {
-        this.issueType = issueType;
+    public void setCategory(ComplaintCategory category) {
+        this.category = category;
     }
 
     public String getDescription() {
@@ -80,20 +121,44 @@ public class Complaint {
         this.description = description;
     }
 
-    public String getPriority() {
+    public ComplaintPriority getPriority() {
         return priority;
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(ComplaintPriority priority) {
         this.priority = priority;
     }
 
-    public String getStatus() {
+    public ComplaintStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(ComplaintStatus status) {
         this.status = status;
+    }
+
+    public AppUser getAssignedEmployee() {
+        return assignedEmployee;
+    }
+
+    public void setAssignedEmployee(AppUser assignedEmployee) {
+        this.assignedEmployee = assignedEmployee;
+    }
+
+    public String getResolutionNotes() {
+        return resolutionNotes;
+    }
+
+    public void setResolutionNotes(String resolutionNotes) {
+        this.resolutionNotes = resolutionNotes;
+    }
+
+    public String getCustomerReview() {
+        return customerReview;
+    }
+
+    public void setCustomerReview(String customerReview) {
+        this.customerReview = customerReview;
     }
 
     public LocalDateTime getCreatedDate() {
@@ -112,4 +177,3 @@ public class Complaint {
         this.updatedDate = updatedDate;
     }
 }
-

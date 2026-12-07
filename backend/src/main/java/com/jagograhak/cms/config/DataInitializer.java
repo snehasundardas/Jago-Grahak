@@ -23,7 +23,26 @@ public class DataInitializer {
                 admin.setRoles(Set.of(Role.ADMIN));
                 userRepository.save(admin);
             }
+            
+            if (userRepository.findByUsername("employee").isEmpty()) {
+                AppUser employee = new AppUser();
+                employee.setUsername("employee");
+                employee.setEmail("employee@jagograhak.com");
+                employee.setPassword(passwordEncoder.encode("employee123"));
+                employee.setRoles(Set.of(Role.EMPLOYEE));
+                userRepository.save(employee);
+            }
+            
+            if (userRepository.findByUsername("customer").isEmpty()) {
+                AppUser customer = new AppUser();
+                customer.setUsername("customer");
+                customer.setEmail("customer@jagograhak.com");
+                customer.setPassword(passwordEncoder.encode("customer123"));
+                customer.setRoles(Set.of(Role.CUSTOMER));
+                userRepository.save(customer);
+            }
         };
     }
 }
+
 
